@@ -1,0 +1,52 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net - Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+       return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUserProfile(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.name is string && data.name.size() <= 128
+        && data.pfNumber is string && data.pfNumber.size() <= 128
+        && data.designation is string && data.designation.size() <= 128
+        && data.basicPay is number && data.basicPay >= 0
+        && data.scaleOfPay is string && data.scaleOfPay.size() <= 128
+        && data.dateOfAppointment is string && data.dateOfAppointment.size() <= 128
+        && data.branch is string && data.branch.size() <= 128
+        && data.division is string && data.division.size() <= 128
+        && data.headquarter is string && data.headquarter.size() <= 128
+        && data.ruleGoverned is string && data.ruleGoverned.size() <= 128;
+    }
+
+    // 2. User Profiles Security Rules
+    match /users/{userId} {
+      allow read, get, list: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidUserProfile(incoming()) && incoming().id == userId;
+      allow update: if isOwner(userId) && isValidUserProfile(incoming()) && incoming().id == userId;
+      allow delete: if false; // profiles should not be deleted via client SDK
+    }
+  }
+}

@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Natural Tones Custom Palette Overrides */
+  --color-natural-sand: #f8f7f4;
+  --color-natural-forest: #2d302a;
+  --color-natural-sage: #c8d4a5;
+  --color-natural-mud: #5a5a40;
+  --color-natural-mud-dark: #4a4a35;
+
+  /* Redefining slate palette to Natural Tones Slate (soft warm grays/stones) */
+  --color-slate-50: #f8f7f4;
+  --color-slate-100: #f2f0eb;
+  --color-slate-200: #e7e5e0;
+  --color-slate-300: #dad7cf;
+  --color-slate-400: #b8b3a7;
+  --color-slate-500: #8a8475;
+  --color-slate-600: #6b665a;
+  --color-slate-700: #4e4b41;
+  --color-slate-800: #2d302a;
+  --color-slate-900: #2d302a;
+  --color-slate-950: #191b18;
+
+  /* Redefining stone/neutral palette to Natural Tones Warm Stone */
+  --color-stone-50: #f8f7f4;
+  --color-stone-100: #f2f0eb;
+  --color-stone-200: #e7e5e0;
+  --color-stone-300: #dad7cf;
+  --color-stone-400: #b8b3a7;
+  --color-stone-500: #8a8475;
+  --color-stone-600: #6b665a;
+  --color-stone-700: #4e4b41;
+  --color-stone-800: #2d302a;
+  --color-stone-900: #1f211c;
+
+  /* Redefining indigo to Sage/Mud Natural Tones */
+  --color-indigo-50: #f4f5ee;
+  --color-indigo-100: #e5e8d9;
+  --color-indigo-200: #ced4bb;
+  --color-indigo-300: #c8d4a5; /* Bright Sage Green Accent */
+  --color-indigo-400: #a5b47c;
+  --color-indigo-500: #5a5a40; /* Muddy Olive base */
+  --color-indigo-600: #4a4a35; /* Muddy Dark Olive hover */
+  --color-indigo-700: #2d302a; /* Forest Charcoal base/sidebar */
+  --color-indigo-800: #21231f;
+  --color-indigo-900: #191b18;
+  --color-indigo-950: #0f100e;
+
+  /* Sage Green specific aliases */
+  --color-emerald-50: #f7faf2;
+  --color-emerald-100: #ebf2df;
+  --color-emerald-200: #d6e5c0;
+  --color-emerald-300: #c8d4a5;
+  --color-emerald-400: #a6b87d;
+  --color-emerald-500: #5a5a40;
+  --color-emerald-600: #4a4a35;
+  --color-emerald-700: #2d302a;
+
+  /* Amber/Yellow to complementary soft gold/honey tones */
+  --color-amber-50: #faf7eb;
+  --color-amber-100: #f4ecce;
+  --color-amber-200: #ebd89a;
+  --color-amber-500: #b19329;
+  --color-amber-600: #856f1f;
+}
+
+/* Custom CSS classes for consistent styling */
+html, body {
+  background-color: #f8f7f4;
+  font-family: var(--font-sans);
+  color: #2d302a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Custom Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Print CSS Configurations */
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-only {
+    display: block !important;
+  }
+  
+  .print-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+  }
+
+  table, th, td {
+    border: 1px solid #000000 !important;
+  }
+
+  th, td {
+    padding: 4px 6px !important;
+  }
+
+  @page {
+    size: A4 Arial;
+    margin: 1.5cm 1cm 1.5cm 1cm;
+  }
+}

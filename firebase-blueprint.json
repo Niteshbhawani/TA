@@ -1,0 +1,59 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Store fields like PF Number, Name, Designation, Basic Pay, Scale of Pay, Date of Appointment, Security Branch/Division/Headquarter/Post, and Rule Governed By.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique user ID (matches auth.uid)"
+        },
+        "email": {
+          "type": "string",
+          "description": "Login email for verification"
+        },
+        "pfNumber": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "designation": {
+          "type": "string"
+        },
+        "basicPay": {
+          "type": "number"
+        },
+        "scaleOfPay": {
+          "type": "string"
+        },
+        "dateOfAppointment": {
+          "type": "string"
+        },
+        "branch": {
+          "type": "string"
+        },
+        "division": {
+          "type": "string"
+        },
+        "headquarter": {
+          "type": "string"
+        },
+        "ruleGoverned": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": "string"
+        }
+      },
+      "required": ["id", "pfNumber", "name", "designation", "basicPay"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Access profile information of a user"
+    }
+  }
+}
